@@ -1,0 +1,248 @@
+/* ===============================
+   Root Theme Variables
+================================ */
+:root {
+  --charcoal-900: #0f1115;
+  --charcoal-800: #161a20;
+  --charcoal-700: #1f252d;
+  --electric-blue: #1e90ff;
+  --electric-blue-soft: rgba(30, 144, 255, 0.35);
+  --text-primary: #e9edf1;
+  --text-secondary: #9aa4af;
+  --danger: #ff4d4f;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow-soft: 0 20px 40px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 18px var(--electric-blue-soft);
+  --transition-fast: 0.15s ease;
+  --transition-med: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===============================
+   Global Reset
+================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(
+      1200px 600px at top,
+      rgba(30, 144, 255, 0.08),
+      transparent
+    ),
+    linear-gradient(160deg, var(--charcoal-900), var(--charcoal-800));
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+/* ===============================
+   Calculator Shell
+================================ */
+.calculator {
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(
+    180deg,
+    var(--charcoal-800),
+    var(--charcoal-700)
+  );
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ===============================
+   Display Area
+================================ */
+.display {
+  padding: 1.25rem 1.25rem 1rem;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0)
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.history {
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-align: right;
+  margin-bottom: 0.35rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.output {
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 600;
+  text-align: right;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+/* ===============================
+   Buttons Grid
+================================ */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--charcoal-700);
+}
+
+/* ===============================
+   Base Button Style
+================================ */
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1.05rem;
+  font-weight: 500;
+  padding: 0.9rem 0;
+  cursor: pointer;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 6px 14px rgba(0, 0, 0, 0.35);
+  transition: transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-med),
+    color var(--transition-fast);
+  user-select: none;
+}
+
+/* Hover & Active */
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 10px 22px rgba(0, 0, 0, 0.45);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* ===============================
+   Number Buttons
+================================ */
+.btn.num {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.03)
+  );
+}
+
+/* ===============================
+   Operator Buttons
+================================ */
+.btn.op {
+  color: var(--electric-blue);
+  background: linear-gradient(
+    180deg,
+    rgba(30, 144, 255, 0.18),
+    rgba(30, 144, 255, 0.08)
+  );
+  box-shadow: inset 0 0 0 1px rgba(30, 144, 255, 0.35),
+    0 8px 18px rgba(30, 144, 255, 0.25);
+}
+
+.btn.op:hover {
+  box-shadow: inset 0 0 0 1px rgba(30, 144, 255, 0.55),
+    0 0 20px rgba(30, 144, 255, 0.35);
+}
+
+/* ===============================
+   Function Buttons
+================================ */
+.btn.func {
+  color: #ffd6d6;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 77, 79, 0.25),
+    rgba(255, 77, 79, 0.1)
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 77, 79, 0.4),
+    0 8px 18px rgba(255, 77, 79, 0.25);
+}
+
+/* ===============================
+   Equals Button (Hero)
+================================ */
+.btn.equals {
+  background: linear-gradient(
+    135deg,
+    var(--electric-blue),
+    #3aa0ff
+  );
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(30, 144, 255, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.btn.equals:hover {
+  box-shadow: 0 0 28px rgba(30, 144, 255, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* ===============================
+   Zero Button (Span)
+================================ */
+.btn.zero {
+  grid-column: span 2;
+}
+
+/* ===============================
+   Accessibility
+================================ */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.55);
+}
+
+/* ===============================
+   Responsive Enhancements
+================================ */
+@media (max-width: 420px) {
+  .calculator {
+    max-width: 100%;
+  }
+
+  .buttons {
+    gap: 0.6rem;
+  }
+
+  .btn {
+    font-size: 1rem;
+    padding: 0.85rem 0;
+  }
+}
+
+
